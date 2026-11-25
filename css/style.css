@@ -1,0 +1,256 @@
+/* ======================
+1.Global Styles
+/* ========================= */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+} */
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f7fb;
+}
+
+/*===================================
+2. SIDEBAR
+=====================================*/
+.sidebar{
+    min-height: 100vh;
+    background-color: #172554;
+    padding: 30px 20px;
+    color: #ffffff;
+}
+
+/*==================================
+3. SIDEBAR LOGO
+====================================*/
+.sidebar-logo{
+    margin-bottom: 45px;
+}
+
+.sidebar-logo h2{
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+/*==================================
+4. SIDEBAR NAVIGATION
+====================================*/
+.sidebar-nav ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav .nav-item{
+    margin-bottom: 10px;
+}
+
+.sidebar-nav .nav-item a{
+    display: block;
+    padding: 12px 15px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.sidebar-nav .nav-item.active a:hover{
+    background-color: #1e40af;
+    color: #ffffff;
+}
+
+.sidebar-nav .nav-item.active a{
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/*==========================
+5. MAIN CONTENT
+============================*/
+.main-content{
+    padding: 30px;
+}
+
+/*===========================
+6. TOP NAVBAR
+=============================*/
+.top-navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+/*================================
+7.SEARCH BOX
+=================================*/
+.search-box input{
+    width: 300px;
+    padding: 11px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    background-color: #ffffff;
+}
+
+.search-box input:focus{
+    border-color: #2563eb;
+}
+
+/*=================================
+8. User Profile
+==================================*/
+.user-profile{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar{
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #2563eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.user-info h6{
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.user-info p{
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/*===============================
+9. WELCOME SECTION
+=================================*/
+.welcome-section h1{
+    font-size: 28px;
+    font-weight: 700;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.welcome-section p{
+    color: #64748b;
+    font-size: 15px;
+}
+
+/*=============================
+10. STATISTICS SECTION
+===============================*/
+.stats-section{
+    margin-top: 35px;
+}
+
+/*================================
+11. STATISTICS CARDS
+==================================*/
+.stat-card{
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: 0.3 ease;
+}
+
+.stat-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/*===========================================
+12. STATISTICS CARD TEXT
+============================================*/
+.stat-card h6{
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.stat-card p{
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/*===============================
+13. TASK SECTION
+=================================*/
+.task-section{
+    margin-top: 40px;
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+/*================================
+14. TASK HEADER
+==================================*/
+.task-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.task-header h2{
+    font-size: 22px;
+    font-weight: 700;
+    color: #172554;
+    margin-bottom: 5px;
+}
+
+.task-header p{
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 0;
+}
+
+/*==============================
+15. TASK TABLE
+================================*/
+.task-section .table{
+    margin-bottom: 0;
+}
+
+.task-section .table th{
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.task-section .table td{
+    color: #334155;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.task-section .table tbody tr:last-child td{
+    border-bottom: none;
+}
+
+.task-section .table span{
+    font-size: 11px;
+    font-weight: 700;
+    padding: 10px;
+    width: 90px;
+}
+
