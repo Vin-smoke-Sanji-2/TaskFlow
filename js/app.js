@@ -35,6 +35,9 @@ const submitTaskButton = document.querySelector("#submitTaskBtn");
 // Select Bootstrap Modal Element
 const modalElement = document.querySelector("#addTaskModal");
 
+// Select Status Filter Drop Down
+const statusFilter = document.querySelector("#statusFilter");
+
 //=================================
 // 2. FORM SUBMIT EVENT
 //=================================
@@ -78,7 +81,10 @@ if (editingTaskId !== null) {
     tasks.push(newTask);
 }
 saveTasks();
-displayTasks();
+
+// Display all tasks
+renderFilteredTasks();
+
 updateTasksStats();
 taskForm.reset();
 editingTaskId = null;
@@ -88,7 +94,6 @@ submitTaskButton.textContent = "Add Task";
 //================================
 //  3. Display Tasks Function
 //================================
-
 const displayTasks = ()=>{
     taskTableBody.innerHTML = "";
 
@@ -120,7 +125,7 @@ taskTableBody.addEventListener("click", (event) => {
     saveTasks();
 
     // 5. Update the table and Statistic
-    displayTasks();
+    renderFilteredTasks();
     updateTasksStats();
 
 });
@@ -159,13 +164,18 @@ taskTableBody.addEventListener("click", (event)=>{
 });
 
 //=================================
-// 6. Search Tasks
+// 6. Search Tasks + Status Filter
 //================================
-const searchTasks = ()=>{
+const renderFilteredTasks = ()=>{
     const searchText = searchInput.value.toLowerCase();
+    const selectedstatus = statusFilter.value;
 
     const filteredTasks = tasks.filter((task)=>{
-        return task.taskName.toLowerCase().includes(searchText);
+        const matchesSearch = task.taskName.toLowerCase().includes(searchText);
+
+        const matchesStatus = selectedstatus === "All" || task.status === selectedstatus;
+
+        return matchesSearch && matchesStatus;
     });
 
     taskTableBody.innerHTML = "";
@@ -173,17 +183,22 @@ const searchTasks = ()=>{
     filteredTasks.forEach((task)=>{
         taskTableBody.innerHTML += createTaskRow(task);
     });
-}
 
-searchInput.addEventListener("input",()=>{
-    searchTasks();
-    
-});
+};
+
+// Search Event
+searchInput.addEventListener("input", ()=>{
+    renderFilteredTasks();
+})
+
+// Status Event
+statusFilter.addEventListener("change", ()=>{
+    renderFilteredTasks();
+})
 
 //================================== 
 // 7.Update Tasks Statistics
 //==================================
-
 const updateTasksStats = ()=>{
     totalTasksCount.textContent = tasks.length;
 
