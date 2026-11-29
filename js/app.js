@@ -38,6 +38,9 @@ const modalElement = document.querySelector("#addTaskModal");
 // Select Status Filter Drop Down
 const statusFilter = document.querySelector("#statusFilter");
 
+// Select Priority Filter
+const priorityFilter = document.querySelector("#priorityFilter");
+
 //=================================
 // 2. FORM SUBMIT EVENT
 //=================================
@@ -169,13 +172,16 @@ taskTableBody.addEventListener("click", (event)=>{
 const renderFilteredTasks = ()=>{
     const searchText = searchInput.value.toLowerCase();
     const selectedstatus = statusFilter.value;
+    const selectedPriority = priorityFilter.value;
 
     const filteredTasks = tasks.filter((task)=>{
         const matchesSearch = task.taskName.toLowerCase().includes(searchText);
 
         const matchesStatus = selectedstatus === "All" || task.status === selectedstatus;
 
-        return matchesSearch && matchesStatus;
+        const matchesPriority = selectedPriority === "All" || task.priority === selectedPriority;
+        
+        return matchesSearch && matchesStatus && matchesPriority;
     });
 
     taskTableBody.innerHTML = "";
@@ -195,6 +201,11 @@ searchInput.addEventListener("input", ()=>{
 statusFilter.addEventListener("change", ()=>{
     renderFilteredTasks();
 })
+
+// Priority Filter Event
+priorityFilter.addEventListener("change", () => {
+    renderFilteredTasks();
+});
 
 //================================== 
 // 7.Update Tasks Statistics
