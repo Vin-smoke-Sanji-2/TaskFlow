@@ -78,27 +78,47 @@ body{
 /*===========================
 6. TOP NAVBAR
 =============================*/
-.top-navbar{
+.top-navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
     margin-bottom: 40px;
 }
-
 /*================================
 7.SEARCH BOX
 =================================*/
-.search-box input{
+.search-box {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.search-box input {
     width: 300px;
     padding: 11px 15px;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
     outline: none;
     background-color: #ffffff;
+    transition: all 0.4s ease;
 }
 
-.search-box input:focus{
+.search-box input:hover {
+    border-color: #94a3b8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.search-box input:focus {
     border-color: #2563eb;
+}
+/*=================================
+Search and Filter Controls
+==================================*/
+.search-controls{
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 /*=================================
@@ -254,3 +274,63 @@ body{
     width: 90px;
 }
 
+/*=================================
+Filter Dropdown
+==================================*/
+.filter-box select{
+    padding: 11px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    background-color: #ffffff;
+    color: #334155;
+    cursor: pointer;
+    min-width: 150px;
+}
+
+.filter-box select:focus{
+    border-color: #2563eb;
+}
+
+/* Filter Hover Effect */
+.filter-box select {
+    transition: all 0.4s ease;
+}
+
+.filter-box select:hover {
+    border-color: #94a3b8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/*=================================
+Responsive Navbar
+==================================*/
+
+@media (max-width: 768px) {
+
+    .top-navbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-controls {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .user-profile {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .search-box {
+        flex: 1 1 100%;
+    }
+
+    .filter-box {
+        flex: 1 1 calc(50% - 8px);
+    }
+
+}

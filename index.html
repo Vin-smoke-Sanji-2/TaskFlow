@@ -45,26 +45,31 @@
              </aside>
 
              <!-- Main Content-->
-              <main class="main-content col-md-9 col-lg-10">
+            <main class="main-content col-md-9 col-lg-10">
                 
-                <!-- Top Navbar-->
-                 <header class="top-navbar">
-                    <!-- Search Bar -->
-                     <div class="search-box">
-                        <input type="text" 
-                               id="searchInput"
-                               placeholder="Search tasks...">
-                     </div>
-                     <!-- Status Filter -->
-                      <div class="filter-box">
+                <header class="top-navbar">
+
+                <!-- Search and Filters -->
+                    <div class="search-controls">
+
+                <!-- Search Bar -->
+                    <div class="search-box">
+                        <input type="text"
+                            id="searchInput"
+                            placeholder="Search tasks...">
+                    </div>
+
+                <!-- Status Filter -->
+                    <div class="filter-box">
                         <select id="statusFilter">
                             <option value="All">All Tasks</option>
                             <option value="Pending">Pending</option>
                             <option value="In Progress">In Progress</option>
                             <option value="Completed">Completed</option>
                         </select>
-                      </div>
-                      <!-- Priority Filter -->
+                    </div>
+
+                <!-- Priority Filter -->
                     <div class="filter-box">
                         <select id="priorityFilter">
                             <option value="All">All Priorities</option>
@@ -73,17 +78,21 @@
                             <option value="Low">Low</option>
                         </select>
                     </div>
-                     <!-- User Profile -->
-                      <div class="user-profile">
-                        <div class="user-avatar">
-                            <span>U</span>
-                        </div>
-                        <div class="user-info">
-                            <h6>John Doe</h6>
-                            <p>Free Account</p>
-                        </div>
-                      </div>
-                 </header>
+
+                </div>
+
+                <!-- User Profile -->
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <span>U</span>
+                    </div>
+                    <div class="user-info">
+                        <h6>John Doe</h6>
+                        <p>Free Account</p>
+                    </div>
+                </div>
+
+            </header>
 
                  <!-- Dashboard Content -->
                   <section class="dashboard-content">
