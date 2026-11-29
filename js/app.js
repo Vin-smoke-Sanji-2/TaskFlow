@@ -33,7 +33,7 @@ const searchInput = document.querySelector("#searchInput");
 // 2. FORM SUBMIT EVENT
 //=================================
 
-const tasks = [];
+let tasks = [];
 
 taskForm.addEventListener("submit",()=>{
 
@@ -67,48 +67,7 @@ const displayTasks = ()=>{
     taskTableBody.innerHTML = "";
 
     tasks.forEach((task)=>{
-        
-        const priorityBadge = task.priority === "High" ? "bg-danger" :
-                              task.priority === "Medium" ? "bg-warning text-dark" :
-                              "bg-success";
-        
-        const statusBadge = task.status === "Pending" ? "bg-secondary" :
-                            task.status === "In Progress" ? "bg-warning text-dark" :
-                            "bg-success";
-
-        const row = `
-            <tr>
-                <td>${task.taskName}</td>
-                <td>${new Date(task.dueDate).toLocaleDateString("en-US",{
-                    month : "short",
-                    day : "numeric",
-                    year : "numeric"
-                })}</td>
-
-                <td>
-                    <span class="badge ${priorityBadge}">
-                        ${task.priority}
-                    </span>
-                </td>
-                <td>
-                    <span class="badge ${statusBadge}">
-                        ${task.status}
-                    </span>
-                </td>
-
-                <td>
-                    <button class="btn btn-sm btn-outline-primary">
-                        Edit
-                    </button>
-
-                    <button class="btn btn-sm btn-outline-danger">
-                        Delete
-                    </button>
-                </td>
-            
-            </tr>
-        `;
-        taskTableBody.innerHTML += row;
+        taskTableBody.innerHTML += createTaskRow(task);
     });
 }
 
@@ -164,7 +123,8 @@ const createTaskRow = (task)=> {
                     Edit
                 </button>
 
-                <button class="btn btn-sm btn-outline-danger">
+                <button class="btn btn-sm btn-outline-danger delete-task-btn"
+                               data-id="${task.id}">
                     Delete
                 </button>
             </td>
@@ -192,4 +152,29 @@ const searchTasks = ()=>{
 searchInput.addEventListener("input",()=>{
     searchTasks();
     
+});
+
+//==================================
+// 7. Delete Tasks Buttons
+//==================================
+
+taskTableBody.addEventListener("click", (event) => {
+
+    // 1. Find the clicked Delete button
+    const deleteButton = event.target.closest(".delete-task-btn");
+
+    if (!deleteButton) return;
+
+    // 2. Get the task ID
+    const taskId = deleteButton.dataset.id;
+
+    // 3. Remove the selected task
+    tasks = tasks.filter((task) => {
+        return task.id !== Number(taskId);
+    });
+
+    // 4. Update the table
+    displayTasks();
+    updateTasksStats();
+
 });
