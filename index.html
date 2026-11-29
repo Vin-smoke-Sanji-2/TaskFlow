@@ -142,7 +142,8 @@
                                            
                                         </td>
                                         <td>
-                                            <button class="btn btn-sm btn-outline-primary">
+                                            <button class="btn btn-sm btn-outline-primary edit-task-btn"
+                                                           data-id="${task.id}">
                                                 Edit
                                             </button>
                                             <button class="btn btn-sm btn-outline-danger delete-task-btn"
@@ -166,7 +167,8 @@
                                             </span>
                                         </td>
                                         <td>
-                                            <button class="btn btn-sm btn-outline-primary">
+                                            <button class="btn btn-sm btn-outline-primary edit-task-btn"
+                                                           data-id="${task.id}">
                                                 Edit
                                             </button>
                                             <button class="btn btn-sm btn-outline-danger delete-task-btn"
@@ -190,7 +192,8 @@
                                             </span>
                                         </td>
                                         <td>
-                                            <button class="btn btn-sm btn-outline-primary">
+                                            <button class="btn btn-sm btn-outline-primary  edit-task-btn"
+                                                           data-id="${task.id}">
                                                 Edit
                                             </button>
                                             <button class="btn btn-sm btn-outline-danger delete-task-btn"
@@ -303,6 +306,7 @@
                         type="submit"
                         form="taskForm"
                         class="btn btn-primary"
+                        id="submitTaskBtn"
                     >
                         Add Task
                     </button>

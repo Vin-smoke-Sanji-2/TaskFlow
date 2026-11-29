@@ -29,11 +29,17 @@ const completedTasksCount = document.querySelector("#completedTasksCount");
 //Select Search Input
 const searchInput = document.querySelector("#searchInput");
 
+//Select Edit Button
+const submitTaskButton = document.querySelector("#submitTaskBtn");
+
+const modalElement = document.querySelector("#addTaskModal");
+
 //=================================
 // 2. FORM SUBMIT EVENT
 //=================================
 
 let tasks = [];
+let editingTaskId = null;
 
 taskForm.addEventListener("submit",()=>{
 
@@ -53,10 +59,29 @@ const newTask = {
     status
 }
 
-tasks.push(newTask)
+if (editingTaskId !== null) {
+    tasks = tasks.map((task) => {
+        if (task.id === editingTaskId) {
+            return {
+                ...task,
+                taskName,
+                dueDate,
+                priority,
+                status
+            };
+        }
+
+        return task;
+    });
+} else {
+    tasks.push(newTask);
+}
+
 displayTasks();
 updateTasksStats();
 taskForm.reset();
+editingTaskId = null;
+submitTaskButton.textContent = "Add Task";
 });
 
 //================================
@@ -119,7 +144,8 @@ const createTaskRow = (task)=> {
             </td>
 
             <td>
-                <button class="btn btn-sm btn-outline-primary">
+                <button class="btn btn-sm btn-outline-primary edit-task-btn"
+                               data-id="${task.id}">
                     Edit
                 </button>
 
@@ -178,3 +204,42 @@ taskTableBody.addEventListener("click", (event) => {
     updateTasksStats();
 
 });
+//==================================
+// 8. Edit Task Button
+//===================================
+
+taskTableBody.addEventListener("click", (event)=>{
+    // 1. Find the clicked Edit button
+    const editButton = event.target.closest(".edit-task-btn");
+
+    if(!editButton) return;
+
+    // 2. Get the task ID
+    const taskId = editButton.dataset.id;
+    editingTaskId = Number(taskId);
+    console.log(editingTaskId);
+
+    // 3. Find the selected task
+    const selectedTask = tasks.find((task)=>{
+        return task.id === Number(taskId);
+    });
+
+    // 4. Fill the form
+    taskNameInput.value = selectedTask.taskName;
+    taskDueDateInput.value = selectedTask.dueDate;
+    taskPriorityInput.value = selectedTask.priority;
+    taskStatusInput.value = selectedTask.status;
+
+    // 5. Change button text
+    submitTaskButton.textContent = "Update Task";
+
+    // 6. Open Modal
+    const modalElement = document.querySelector("#addTaskModal");
+    const taskModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    taskModal.show();
+});
+
+    modalElement.addEventListener("hidden.bs.modal", () => {
+    taskForm.reset();
+});
+
