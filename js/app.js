@@ -32,16 +32,17 @@ const searchInput = document.querySelector("#searchInput");
 //Select Edit Button
 const submitTaskButton = document.querySelector("#submitTaskBtn");
 
+// Select Bootstrap Modal Element
 const modalElement = document.querySelector("#addTaskModal");
 
 //=================================
 // 2. FORM SUBMIT EVENT
 //=================================
 
-let tasks = [];
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let editingTaskId = null;
 
-taskForm.addEventListener("submit",()=>{
+taskForm.addEventListener("submit",(event)=>{
 
     event.preventDefault();
 
@@ -76,7 +77,7 @@ if (editingTaskId !== null) {
 } else {
     tasks.push(newTask);
 }
-
+saveTasks();
 displayTasks();
 updateTasksStats();
 taskForm.reset();
@@ -96,8 +97,91 @@ const displayTasks = ()=>{
     });
 }
 
+//==================================
+// 4. Delete Tasks Buttons
+//==================================
+
+taskTableBody.addEventListener("click", (event) => {
+
+    // 1. Find the clicked Delete button
+    const deleteButton = event.target.closest(".delete-task-btn");
+
+    if (!deleteButton) return;
+
+    // 2. Get the task ID
+    const taskId = deleteButton.dataset.id;
+
+    // 3. Remove the selected task
+    tasks = tasks.filter((task) => {
+        return task.id !== Number(taskId);
+    });
+
+    // 4. Save updated tasks to Local Storage
+    saveTasks();
+
+    // 5. Update the table and Statistic
+    displayTasks();
+    updateTasksStats();
+
+});
+
+//==================================
+// 5. Edit Task Button
+//===================================
+taskTableBody.addEventListener("click", (event)=>{
+    // 1. Find the clicked Edit button
+    const editButton = event.target.closest(".edit-task-btn");
+
+    if(!editButton) return;
+
+    // 2. Get the task ID
+    const taskId = editButton.dataset.id;
+    editingTaskId = Number(taskId);
+    console.log(editingTaskId);
+
+    // 3. Find the selected task
+    const selectedTask = tasks.find((task)=>{
+        return task.id === Number(taskId);
+    });
+
+    // 4. Fill the form
+    taskNameInput.value = selectedTask.taskName;
+    taskDueDateInput.value = selectedTask.dueDate;
+    taskPriorityInput.value = selectedTask.priority;
+    taskStatusInput.value = selectedTask.status;
+
+    // 5. Change button text
+    submitTaskButton.textContent = "Update Task";
+
+    // 6. Open Modal
+    const taskModal = bootstrap.Modal.getOrCreateInstance(modalElement);
+    taskModal.show();
+});
+
+//=================================
+// 6. Search Tasks
+//================================
+const searchTasks = ()=>{
+    const searchText = searchInput.value.toLowerCase();
+
+    const filteredTasks = tasks.filter((task)=>{
+        return task.taskName.toLowerCase().includes(searchText);
+    });
+
+    taskTableBody.innerHTML = "";
+
+    filteredTasks.forEach((task)=>{
+        taskTableBody.innerHTML += createTaskRow(task);
+    });
+}
+
+searchInput.addEventListener("input",()=>{
+    searchTasks();
+    
+});
+
 //================================== 
-// 4.Update Tasks Statistics
+// 7.Update Tasks Statistics
 //==================================
 
 const updateTasksStats = ()=>{
@@ -111,7 +195,7 @@ const updateTasksStats = ()=>{
 }
 
 //==================================
-// 5. Create Tasks row
+// 8. Create Tasks row
 //==================================
 const createTaskRow = (task)=> {
     const priorityBadge = task.priority === "High" ? "bg-danger" :
@@ -158,88 +242,18 @@ const createTaskRow = (task)=> {
     `;
 }
 
-//=================================
-// 6. Search Tasks
-//================================
-const searchTasks = ()=>{
-    const searchText = searchInput.value.toLowerCase();
-
-    const filteredTasks = tasks.filter((task)=>{
-        return task.taskName.toLowerCase().includes(searchText);
-    });
-
-    taskTableBody.innerHTML = "";
-
-    filteredTasks.forEach((task)=>{
-        taskTableBody.innerHTML += createTaskRow(task);
-    });
-}
-
-searchInput.addEventListener("input",()=>{
-    searchTasks();
-    
-});
-
-//==================================
-// 7. Delete Tasks Buttons
-//==================================
-
-taskTableBody.addEventListener("click", (event) => {
-
-    // 1. Find the clicked Delete button
-    const deleteButton = event.target.closest(".delete-task-btn");
-
-    if (!deleteButton) return;
-
-    // 2. Get the task ID
-    const taskId = deleteButton.dataset.id;
-
-    // 3. Remove the selected task
-    tasks = tasks.filter((task) => {
-        return task.id !== Number(taskId);
-    });
-
-    // 4. Update the table
-    displayTasks();
-    updateTasksStats();
-
-});
-//==================================
-// 8. Edit Task Button
-//===================================
-
-taskTableBody.addEventListener("click", (event)=>{
-    // 1. Find the clicked Edit button
-    const editButton = event.target.closest(".edit-task-btn");
-
-    if(!editButton) return;
-
-    // 2. Get the task ID
-    const taskId = editButton.dataset.id;
-    editingTaskId = Number(taskId);
-    console.log(editingTaskId);
-
-    // 3. Find the selected task
-    const selectedTask = tasks.find((task)=>{
-        return task.id === Number(taskId);
-    });
-
-    // 4. Fill the form
-    taskNameInput.value = selectedTask.taskName;
-    taskDueDateInput.value = selectedTask.dueDate;
-    taskPriorityInput.value = selectedTask.priority;
-    taskStatusInput.value = selectedTask.status;
-
-    // 5. Change button text
-    submitTaskButton.textContent = "Update Task";
-
-    // 6. Open Modal
-    const modalElement = document.querySelector("#addTaskModal");
-    const taskModal = bootstrap.Modal.getOrCreateInstance(modalElement);
-    taskModal.show();
-});
-
+//==================================================
+// 9. Reset form inputs when the modal is closed
+//==================================================
     modalElement.addEventListener("hidden.bs.modal", () => {
     taskForm.reset();
 });
 
+//=============================================
+// 10. Store data in local storage
+//=============================================
+const saveTasks = ()=>{
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+displayTasks();
+updateTasksStats();
