@@ -90,12 +90,13 @@ body{
 7.SEARCH BOX
 =================================*/
 .search-box {
-    flex: 1 1 220px;
+    flex: 1 1 230px;
     min-width: 0;
 }
 
 .search-box input {
-    width: 300px;
+    width: 100%;
+    box-sizing: border-box;
     padding: 11px 15px;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
@@ -112,6 +113,7 @@ body{
 .search-box input:focus {
     border-color: #2563eb;
 }
+
 /*=================================
 Search and Filter Controls
 ==================================*/
@@ -119,6 +121,7 @@ Search and Filter Controls
     display: flex;
     align-items: center;
     gap: 15px;
+    flex-wrap: wrap;
 }
 
 /*=================================
@@ -180,6 +183,7 @@ Search and Filter Controls
 11. STATISTICS CARDS
 ==================================*/
 .stat-card{
+    height: 100%;
     background-color: #ffffff;
     padding: 25px;
     border-radius: 12px;
@@ -275,9 +279,15 @@ Search and Filter Controls
 }
 
 /*=================================
-Filter Dropdown
+16. Filter Dropdown
 ==================================*/
-.filter-box select{
+.filter-box {
+    flex: 1 1 140px;
+    min-width: 0;
+}
+
+.filter-box select {
+    width: 100%;
     padding: 11px 15px;
     border: 1px solid #e2e8f0;
     border-radius: 8px;
@@ -285,7 +295,6 @@ Filter Dropdown
     background-color: #ffffff;
     color: #334155;
     cursor: pointer;
-    min-width: 150px;
 }
 
 .filter-box select:focus{

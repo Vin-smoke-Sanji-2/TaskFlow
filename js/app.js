@@ -41,6 +41,9 @@ const statusFilter = document.querySelector("#statusFilter");
 // Select Priority Filter
 const priorityFilter = document.querySelector("#priorityFilter");
 
+// Select Sorting Filter
+const sortTasks = document.querySelector("#sortTasks");
+
 //=================================
 // 2. FORM SUBMIT EVENT
 //=================================
@@ -130,7 +133,6 @@ taskTableBody.addEventListener("click", (event) => {
     // 5. Update the table and Statistic
     renderFilteredTasks();
     updateTasksStats();
-
 });
 
 //==================================
@@ -145,7 +147,6 @@ taskTableBody.addEventListener("click", (event)=>{
     // 2. Get the task ID
     const taskId = editButton.dataset.id;
     editingTaskId = Number(taskId);
-    console.log(editingTaskId);
 
     // 3. Find the selected task
     const selectedTask = tasks.find((task)=>{
@@ -169,6 +170,12 @@ taskTableBody.addEventListener("click", (event)=>{
 //=================================
 // 6. Search Tasks + Status Filter
 //================================
+const priorityOrder = {
+    High: 1,
+    Medium: 2,
+    Low: 3
+};
+
 const renderFilteredTasks = ()=>{
     const searchText = searchInput.value.toLowerCase();
     const selectedstatus = statusFilter.value;
@@ -184,13 +191,27 @@ const renderFilteredTasks = ()=>{
         return matchesSearch && matchesStatus && matchesPriority;
     });
 
+    const sortValue = sortTasks.value;
+
+    filteredTasks.sort((a,b)=>{
+        return sortValue === "earliest" ?
+            new Date(a.dueDate) - new Date(b.dueDate) :
+        sortValue === "latest" ? 
+            new Date(b.dueDate) - new Date(a.dueDate) :
+        sortValue === "high" ?
+            priorityOrder[a.priority] - priorityOrder[b.priority] :
+        sortValue === "low" ?
+            priorityOrder[b.priority] - priorityOrder[a.priority] :
+            0;
+    });
+
     taskTableBody.innerHTML = "";
 
     filteredTasks.forEach((task)=>{
         taskTableBody.innerHTML += createTaskRow(task);
     });
 
-};
+}
 
 // Search Event
 searchInput.addEventListener("input", ()=>{
@@ -206,6 +227,11 @@ statusFilter.addEventListener("change", ()=>{
 priorityFilter.addEventListener("change", () => {
     renderFilteredTasks();
 });
+
+// Sorting Event
+sortTasks.addEventListener("change",()=>{
+    renderFilteredTasks();
+})
 
 //================================== 
 // 7.Update Tasks Statistics
