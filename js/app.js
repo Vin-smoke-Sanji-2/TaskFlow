@@ -44,6 +44,15 @@ const priorityFilter = document.querySelector("#priorityFilter");
 // Select Sorting Filter
 const sortTasks = document.querySelector("#sortTasks");
 
+//Select User's Account , Name and Avatar
+const userName = document.querySelector("#userName");
+const userAvatar = document.querySelector("#userAvatar");
+const userAccountType = document.querySelector("#userAccountType");
+
+// Select userProfile Dropdown
+const userProfile = document.querySelector("#userProfile");
+const profileDropdown = document.querySelector("#profileDropdown");
+
 //=================================
 // 2. FORM SUBMIT EVENT
 //=================================
@@ -309,3 +318,39 @@ const saveTasks = ()=>{
 }
 displayTasks();
 updateTasksStats();
+
+//==================================
+// 11. User Account
+//==================================
+
+const currentUser = {
+    name: "Lu Min",
+    accountType: "Free Account"
+};
+
+// Display User Information
+userName.textContent = currentUser.name;
+userAccountType.textContent = currentUser.accountType;
+userAvatar.textContent = currentUser.name.charAt(0).toUpperCase();
+
+// Toggle Dropdown
+userProfile.addEventListener("click", () => {
+    // profileDropdown.style.display =
+    //     profileDropdown.style.display === "block" ? "none" : "block";
+    profileDropdown.classList.toggle("show");
+});
+
+// Close Dropdown When Clicking Outside
+document.addEventListener("click", (event) => {
+
+    if (
+        !userProfile.contains(event.target) &&
+        !profileDropdown.contains(event.target)
+    ) {
+        profileDropdown.classList.remove("show");
+    }
+
+});
+
+// Initialize Lucide Icons
+lucide.createIcons();

@@ -312,7 +312,7 @@ Search and Filter Controls
 }
 
 /*=================================
-Responsive Navbar
+17. Responsive Navbar
 ==================================*/
 
 @media (max-width: 768px) {
@@ -342,4 +342,75 @@ Responsive Navbar
         flex: 1 1 calc(50% - 8px);
     }
 
+}
+
+
+/*==================================
+ 18. User Profile Dropdown
+==================================*/
+
+.user-profile-wrapper {
+    position: relative;
+}
+
+.user-profile {
+    cursor: pointer;
+}
+
+/* Dropdown Container */
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 200px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    display: none;
+    z-index: 1000;
+}
+
+.profile-dropdown.show {
+    display: block;
+}
+
+/* Dropdown Items */
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    color: #334155;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f1f5f9;
+}
+
+/* Dropdown Icons */
+.dropdown-item i {
+    width: 17px;
+    height: 17px;
+}
+
+/* Dropdown Divider */
+.profile-dropdown hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 6px 0;
+}
+
+/* Logout */
+.logout-item {
+    color: #dc2626;
+}
+
+.logout-item:hover {
+    background-color: #fef2f2;
 }
