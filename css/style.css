@@ -68,6 +68,19 @@ body{
     font-weight: 600;
 }
 
+/* Active Navigation */
+.nav-item.active a {
+    background-color: #2EC4B6;
+    color: #ffffff;
+    border-radius: 8px;
+}
+
+/* Navigation Hover */
+.nav-item a:hover {
+    background-color: rgba(46, 196, 182, 0.15);
+    color: #2EC4B6;
+}
+
 /*==========================
 5. MAIN CONTENT
 ============================*/

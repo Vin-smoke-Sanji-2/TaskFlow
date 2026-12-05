@@ -19,7 +19,6 @@ const taskStatusInput = document.querySelector("#taskStatus");
 
 //Select table body data
 const taskTableBody = document.querySelector("#taskTableBody");
-console.log(taskTableBody);
 
 //Select Statistics Tasks Count
 const totalTasksCount = document.querySelector("#totalTasksCount");
@@ -52,6 +51,21 @@ const userAccountType = document.querySelector("#userAccountType");
 // Select userProfile Dropdown
 const userProfile = document.querySelector("#userProfile");
 const profileDropdown = document.querySelector("#profileDropdown");
+
+// Select sidebar navigation
+const  myTasksLink = document.querySelector("#myTasksLink");
+const dashboardLink = document.querySelector("#dashboardLink");
+const settingsLink = document.querySelector("#settingsLink");
+
+// Select Dashboard Sections
+const dashboardContent = document.querySelector(".dashboard-content");
+const taskSection = document.querySelector(".task-section");
+
+// Select Profile's Dropdown 
+const dropdownMyTasksLink = document.querySelector("#dropdownMyTasksLink");
+
+// Select setting button
+const settingsContent = document.querySelector(".settings-content"); 
 
 //=================================
 // 2. FORM SUBMIT EVENT
@@ -324,8 +338,8 @@ updateTasksStats();
 //==================================
 
 const currentUser = {
-    name: "Lu Min",
-    accountType: "Free Account"
+    name: "Lu Min Aung",
+    accountType: "Admin"
 };
 
 // Display User Information
@@ -352,5 +366,75 @@ document.addEventListener("click", (event) => {
 
 });
 
+//==============================
+// 12. Sidebar Navigation
+//==============================
+const dashboardNavItem = dashboardLink.parentElement;
+const myTasksNavItem = myTasksLink.parentElement;
+const settingsNavItem = settingsLink.parentElement;
+
+// Page Navigation function
+const showPage = (page) => {
+
+    // Show / Hide Sections
+    dashboardContent.style.display =
+        page === "dashboard" ? "block" : "none";
+
+    taskSection.style.display =
+        page === "settings" ? "none" : "block";
+
+    settingsContent.style.display =
+        page === "settings" ? "block" : "none";
+
+    // Update Active Navigation
+    dashboardNavItem.classList.toggle("active", page === "dashboard");
+
+    myTasksNavItem.classList.toggle("active", page === "myTasks");
+
+    settingsNavItem.classList.toggle("active", page === "settings");
+
+    // Save Current Page
+    localStorage.setItem("activePage", page);
+
+};
+
+// Dashboard Navigation
+dashboardLink.addEventListener("click" ,(event)=>{
+    event.preventDefault();
+
+    showPage("dashboard");
+})
+
+// My Tasks Navigation
+myTasksLink.addEventListener("click", (event)=>{
+    event.preventDefault();
+
+    showPage("myTasks");
+})
+
+// Saving page in local storage
+const savedPage = localStorage.getItem("activePage");
+showPage(savedPage || "dashboard");
+
+// My Tasks From Profile Dropdown
+dropdownMyTasksLink.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    showPage("myTasks");
+
+    // Close Profile Dropdown
+    profileDropdown.classList.remove("show");
+});
+
+//==================================
+// 13. Settings Navigation
+//==================================
+settingsLink.addEventListener("click", (event) => {
+
+    event.preventDefault();
+
+    showPage("settings");
+
+});
 // Initialize Lucide Icons
 lucide.createIcons();
